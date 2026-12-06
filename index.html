@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معرض الكريم — جملة وعطارة</title>
+<meta name="description" content="معرض الكريم — جملة وعطارة. مواد غذائية كاملة، عطارة وعلافة وبقوليات وحبوب، ياميش وبلح. جملة وقطاعي مع توصيل لجميع الطلبات. شبرا الخيمة، شارع الروضة.">
+<style>
+  :root{
+    --green:#0E6B4A;
+    --green-dark:#0A4E36;
+    --green-soft:#E8F1EC;
+    --gold:#C9A227;
+    --gold-soft:#F7EDD3;
+    --cream:#FBF8F1;
+    --ink:#15231C;
+    --muted:#6D7C74;
+    --line:#E7E0D2;
+    --white:#fff;
+    --shadow:0 2px 4px rgba(21,35,28,.04), 0 12px 28px rgba(21,35,28,.07);
+    --shadow-lg:0 4px 8px rgba(21,35,28,.05), 0 24px 48px rgba(21,35,28,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Noto Sans Arabic","Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;line-height:1.35;margin:0}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ---------- demo ribbon ---------- */
+  .demo-bar{
+    background:var(--ink);color:#F3EFE4;text-align:center;
+    font-size:13.5px;padding:9px 16px;letter-spacing:.1px;
+  }
+  .demo-bar b{color:var(--gold);font-weight:700}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:rgba(251,248,241,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:14px;height:76px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .badge{
+    width:48px;height:48px;border-radius:50%;
+    background:radial-gradient(circle at 30% 25%, #16805A 0%, #0E6B4A 55%, #0A4E36 100%);
+    border:2.5px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:22px;
+    box-shadow:0 6px 14px rgba(14,107,74,.25);
+  }
+  .brand-name{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:20px;letter-spacing:-.2px}
+  .brand-sub{font-size:12.5px;color:var(--muted);margin-top:-3px}
+  .nav-spacer{flex:1}
+  .nav-links{display:flex;gap:22px;font-size:14.5px;color:#3D4E45;font-weight:500}
+  .nav-links a:hover{color:var(--green)}
+  .chip-demo{
+    background:var(--gold-soft);color:#7A5E10;border:1px solid #E7D6A6;
+    border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;white-space:nowrap;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 88% -10%, rgba(201,162,39,.16), transparent 60%),
+      radial-gradient(700px 380px at 8% 110%, rgba(14,107,74,.10), transparent 60%),
+      linear-gradient(180deg,#FFFDF8 0%, var(--cream) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;
+    padding:64px 0 58px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--green-soft);color:var(--green-dark);
+    border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;
+    border:1px solid #CFE3D8;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+  h1.hero-title{
+    font-size:52px;font-weight:800;letter-spacing:-1px;margin:18px 0 14px;
+  }
+  h1.hero-title span{color:var(--green)}
+  .hero-line{font-size:18.5px;color:#40514A;max-width:31em;margin:0 0 26px}
+  .hero-line b{color:var(--ink)}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    border-radius:14px;padding:15px 24px;font-weight:700;font-size:16px;
+    border:1px solid transparent;cursor:pointer;transition:.15s ease;
+    font-family:"Noto Sans Arabic",sans-serif;
+  }
+  .btn-wa{background:#1EA855;color:#fff;box-shadow:0 10px 22px rgba(30,168,85,.28)}
+  .btn-wa:hover{background:#189247;transform:translateY(-1px)}
+  .btn-ghost{background:#fff;color:var(--green-dark);border-color:#CFE3D8}
+  .btn-ghost:hover{border-color:var(--green);background:#F4FAF7}
+  .btn-gold{background:var(--gold);color:#3A2C05;box-shadow:0 10px 22px rgba(201,162,39,.28)}
+  .hero-stats{display:flex;gap:28px;margin-top:34px;padding-top:24px;border-top:1px dashed #DED6C4}
+  .stat b{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:20px;font-weight:800;color:var(--green-dark)}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* hero card */
+  .hero-card{
+    background:#fff;border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow-lg);padding:22px;position:relative;
+  }
+  .hero-card::before{
+    content:"";position:absolute;inset:-1px;border-radius:22px;pointer-events:none;
+    border:1px solid rgba(201,162,39,.35);
+  }
+  .hc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .hc-title{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;font-size:17px}
+  .hc-list{list-style:none;margin:0;padding:4px 0 2px;display:flex;flex-direction:column;gap:13px}
+  .hc-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#37473F}
+  .hc-list svg{flex:0 0 auto;margin-top:4px;color:var(--green)}
+  .hc-foot{
+    margin-top:14px;background:var(--green-soft);border-radius:12px;padding:11px 13px;
+    font-size:12.5px;color:var(--green-dark);display:flex;gap:8px;align-items:flex-start;
+  }
+
+  /* ---------- chips ---------- */
+  .chips-bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:30}
+  .chips{display:flex;gap:10px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    border:1px solid var(--line);background:#FCFBF7;color:#3D4E45;
+    border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:600;
+    white-space:nowrap;cursor:pointer;transition:.15s;font-family:inherit;
+  }
+  .chip:hover{border-color:#C9D8D0;background:#F4FAF7}
+  .chip.active{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 14px rgba(14,107,74,.22)}
+
+  /* ---------- section head ---------- */
+  section{padding:58px 0}
+  section[id]{scroll-margin-top:150px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}
+  .sec-head h2{font-size:30px;font-weight:800;letter-spacing:-.5px}
+  .sec-head p{margin:6px 0 0;color:var(--muted);font-size:15px}
+
+  /* ---------- today prices block ---------- */
+  .today{
+    background:#fff;border:1px solid #E3D9BE;border-radius:26px;overflow:hidden;
+    box-shadow:var(--shadow-lg);position:relative;
+  }
+  .today-top{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:20px 26px;background:linear-gradient(90deg,#0E6B4A 0%, #0F7A53 60%, #128A5D 100%);
+    color:#fff;
+  }
+  .today-top h2{font-size:23px;font-weight:800;color:#fff}
+  .today-date{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:5px 15px;font-size:13.5px;font-weight:600;
+  }
+  .today-live{
+    margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;
+    background:var(--gold);color:#3A2C05;border-radius:999px;padding:6px 15px;
+    font-size:13px;font-weight:800;
+  }
+  .live-dot{width:8px;height:8px;border-radius:50%;background:#1F3D13;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+  .today-body{padding:22px 26px 26px}
+  .soon{
+    display:flex;gap:14px;align-items:flex-start;
+    background:linear-gradient(180deg,#FBF7EC,#FDFBF4);
+    border:1px solid #E3D9BE;border-radius:16px;padding:16px 18px;margin-bottom:18px;
+  }
+  .soon .ic{
+    flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--gold-soft);
+    display:flex;align-items:center;justify-content:center;color:#7A5E10;
+  }
+  .soon b{display:block;font-size:15px;margin-bottom:2px}
+  .soon span{font-size:14px;color:#4A5A52}
+  .price-table{width:100%;border-collapse:collapse}
+  .price-table th{
+    text-align:right;font-size:12.5px;font-weight:700;color:var(--muted);
+    padding:14px 8px 10px;border-bottom:1px solid var(--line);letter-spacing:.2px;
+  }
+  .price-table td{padding:13px 8px;border-bottom:1px dashed #EEE8DA;font-size:15.5px}
+  .price-table tr:last-child td{border-bottom:0}
+  .price-table .item{font-weight:600}
+  .price-table .unit{color:var(--muted);font-size:13.5px}
+  .price-table .val{color:#93A39B;font-size:18px;font-weight:700;white-space:nowrap}
+  .owner-note{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--green-soft);
+    border-radius:16px;padding:16px 18px;margin-top:20px;
+  }
+  .owner-note .ic{
+    flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:#fff;
+    display:flex;align-items:center;justify-content:center;color:var(--green-dark);
+  }
+  .owner-note b{display:block;font-size:15px;margin-bottom:2px;color:var(--green-dark)}
+  .owner-note span{font-size:14px;color:#3F5549}
+
+  /* ---------- products ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.18s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .card .media{position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+  .card .media svg{width:80%;height:80%;display:block}
+  .cat-tag{
+    position:absolute;top:12px;inset-inline-start:12px;
+    background:rgba(255,255,255,.88);border:1px solid rgba(21,35,28,.06);
+    border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:700;color:#41524A;
+    backdrop-filter:blur(4px);
+  }
+  .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card-body h3{font-size:17px;font-weight:700;font-family:"Noto Sans Arabic",sans-serif}
+  .card-body .desc{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;border-top:1px dashed #EDE7D9}
+  .ask{font-size:13.5px;font-weight:700;color:#5C6B63}
+  .ask small{display:block;font-size:11.5px;font-weight:500;color:#9AA8A1}
+  .mini-wa{
+    display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);color:var(--green-dark);
+    border:1px solid #CFE3D8;border-radius:11px;padding:8px 12px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;
+  }
+  .mini-wa:hover{background:#DCEBE3}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:linear-gradient(120deg,#0A4E36,#0E6B4A 55%,#12855A);
+    border-radius:26px;padding:38px 40px;color:#fff;
+    display:flex;align-items:center;gap:30px;flex-wrap:wrap;
+    box-shadow:0 24px 48px rgba(10,78,54,.28);position:relative;overflow:hidden;
+  }
+  .cta-band::after{
+    content:"";position:absolute;inset-inline-end:-80px;top:-80px;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,39,.35),transparent 65%);
+  }
+  .cta-band h2{font-size:27px;font-weight:800;color:#fff;margin-bottom:6px}
+  .cta-band p{margin:0;color:#D8E8DF;font-size:15.5px}
+  .cta-right{margin-inline-start:auto;text-align:center}
+  .cta-right .btn{font-size:17px;padding:17px 28px}
+  .wa-note{margin-top:9px;font-size:12.5px;color:#CBE2D6}
+
+  /* ---------- footer ---------- */
+  footer{background:#12211A;color:#C6D3CB;padding:46px 0 30px;margin-top:10px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+  .foot-grid h4{font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;color:#fff;margin:0 0 12px}
+  .foot-grid p,.foot-grid li{font-size:14px;color:#A9BAB1;line-height:1.9}
+  .foot-grid ul{list-style:none;padding:0;margin:0}
+  .foot-brand{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .foot-brand .badge{width:40px;height:40px;font-size:18px}
+  .foot-bottom{border-top:1px solid #23372C;margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:16px;font-size:12.5px;color:#7E9187;flex-wrap:wrap}
+  .ph{color:var(--gold)}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr;gap:34px;padding:44px 0 40px}
+    h1.hero-title{font-size:38px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 16px}
+    h1.hero-title{font-size:32px;margin:14px 0 10px}
+    .hero-line{font-size:16px}
+    .hero-stats{gap:18px}
+    .stat b{font-size:17px}
+    .grid{grid-template-columns:1fr 1fr;gap:12px}
+    .card-body{padding:12px 12px 14px}
+    .card-body h3{font-size:14.5px}
+    .card-body .desc{display:none}
+    .ask{font-size:12px}
+    .mini-wa{padding:7px 9px;font-size:12px}
+    section{padding:40px 0}
+    section[id]{scroll-margin-top:140px}
+    .sec-head h2{font-size:23px}
+    .today-top{padding:16px 16px;gap:10px}
+    .today-top h2{font-size:19px}
+    .today-live{margin-inline-start:0}
+    .today-body{padding:18px 16px 18px}
+    .price-table td{padding:11px 4px;font-size:14px}
+    .cta-band{padding:26px 22px;border-radius:20px}
+    .cta-band h2{font-size:22px}
+    .cta-right{margin-inline-start:0;width:100%}
+    .cta-right .btn{width:100%;justify-content:center}
+    .foot-grid{grid-template-columns:1fr}
+    .brand-sub{display:none}
+    .chips-bar{top:68px}
+    .nav{height:68px}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .hero-actions .btn{width:100%;justify-content:center}
+    .hero-card{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">نسخة تجريبية للمعاينة — <b>الأسعار ورقم الواتساب لسه بيتجهّزوا</b></div>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="badge">ك</div>
+      <div>
+        <div class="brand-name">معرض الكريم</div>
+        <div class="brand-sub">جملة وعطارة الكريم</div>
+      </div>
+    </div>
+    <div class="nav-spacer"></div>
+    <nav class="nav-links">
+      <a href="#today">أسعار النهاردة</a>
+      <a href="#products">الأقسام</a>
+      <a href="#order">اطلب</a>
+    </nav>
+    <span class="chip-demo">نسخة تجريبية</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> شبرا الخيمة · جملة وعطارة</span>
+      <h1 class="hero-title">معرض <span>الكريم</span></h1>
+      <p class="hero-line">مواد غذائية كاملة، وقسم متكامل للعطارة والعلافة والبقوليات والحبوب، وتشكيلة من ياميش رمضان والبلح الناشف والرطب — <b>جملة وقطاعي مع توصيل لجميع الطلبات</b>.</p>
+      <div class="hero-actions">
+        <a class="btn btn-wa" href="#order">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.85.84-.85 2.03 0 1.2.87 2.36.99 2.52.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+          اطلب على واتساب
+        </a>
+        <a class="btn btn-ghost" href="#products">شوف الأقسام</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>أكتر من ٢٠ سنة</b><span>خبرة في السوق</span></div>
+        <div class="stat"><b>جملة وقطاعي</b><span>أسعار الاتنين</span></div>
+        <div class="stat"><b>توصيل</b><span>لجميع الطلبات</span></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hc-head">
+        <div class="hc-title">أسعار النهاردة</div>
+        <span class="chip-demo">بتتجهّز</span>
+      </div>
+      <ul class="hc-list">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>كل صنف مكتوب قصاده سعر النهاردة</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>السعر بيتغيّر من يوم ليوم</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>بيتعدّل من موبايل صاحب المعرض في دقيقة</span></li>
+      </ul>
+      <div class="hc-foot">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:0 0 auto;margin-top:3px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>مفيش حد هيسأل «بكام؟» تاني — السعر على الصفحة.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chips-bar">
+  <div class="wrap">
+    <div class="chips" id="chips">
+      <button class="chip active" data-cat="all">كل الأقسام</button>
+      <button class="chip" data-cat="rice">أرز</button>
+      <button class="chip" data-cat="sugar">سكر</button>
+      <button class="chip" data-cat="oil">زيت</button>
+      <button class="chip" data-cat="pasta">مكرونة</button>
+      <button class="chip" data-cat="legumes">بقوليات وحبوب</button>
+      <button class="chip" data-cat="spice">عطارة</button>
+      <button class="chip" data-cat="feed">علايف</button>
+      <button class="chip" data-cat="yamish">ياميش وبلح</button>
+    </div>
+  </div>
+</div>
+
+<section id="today">
+  <div class="wrap">
+    <div class="today">
+      <div class="today-top">
+        <h2>أسعار النهاردة</h2>
+        <span class="today-date">الأحد ٦ ديسمبر ٢٠٢٦</span>
+        <span class="today-live"><span class="live-dot"></span> بيتحدّث كل يوم</span>
+      </div>
+      <div class="today-body">
+        <div class="soon">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <div>
+            <b>العروض والأسعار بتتجهّز دلوقتي</b>
+            <span>أول ما تتنزّل، كل صنف هيتكتب قصاده سعر النهاردة، والسعر بيتغيّر من يوم ليوم على الصفحة نفسها.</span>
+          </div>
+        </div>
+
+        <table class="price-table">
+          <thead>
+            <tr><th>الصنف</th><th>الوحدة</th><th>سعر النهاردة</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="item">أرز مصري فاخر</td><td class="unit">كيلو</td><td class="val">—</td></tr>
+            <tr><td class="item">سكر أبيض</td><td class="unit">كيلو</td><td class="val">—</td></tr>
+            <tr><td class="item">زيت طعام</td><td class="unit">لتر</td><td class="val">—</td></tr>
+            <tr><td class="item">مكرونة إسباجتي</td><td class="unit">كيس ٤٠٠ جم</td><td class="val">—</td></tr>
+            <tr><td class="item">عدس أصفر</td><td class="unit">كيلو</td><td class="val">—</td></tr>
+            <tr><td class="item">ياميش رمضان</td><td class="unit">كيلو</td><td class="val">—</td></tr>
+            <tr><td class="item">بلح ناشف ورطب</td><td class="unit">كيلو</td><td class="val">—</td></tr>
+          </tbody>
+        </table>
+
+        <div class="owner-note">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+          </div>
+          <div>
+            <b>الصفحة دي صاحب المعرض بيعدّلها من موبايله</b>
+            <span>بيفتح الجدول، بيكتب سعر النهاردة قصاد كل صنف، وخلاص — دقيقة واحدة. مفيش حاجة تتحمّل، ومفيش حاجة تتبعت لحد.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>الأقسام والمنتجات</h2>
+        <p>اختار القسم — والأسعار هتظهر قصاد كل صنف أول ما تتنزّل.</p>
+      </div>
+      <span class="chip-demo">أسعار قريباً</span>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="card" data-cat="rice">
+        <div class="media" style="background:linear-gradient(160deg,#F3F8F4,#E4F0E9)">
+          <span class="cat-tag">أرز</span>
+          <svg viewBox="0 0 200 150">
+            <path d="M100 36c-3 0-5 2-5 5 0 2 1 3 2 4-9 4-16 8-19 14h44c-3-6-10-10-19-14 1-1 2-2 2-4 0-3-2-5-5-5z" fill="#C9A227"/>
+            <path d="M72 59h56l-7 71a9 9 0 0 1-9 8H88a9 9 0 0 1-9-8z" fill="#fff" stroke="#0E6B4A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M72 59c4-9 13-15 28-15s24 6 28 15" fill="none" stroke="#0E6B4A" stroke-width="4" stroke-linejoin="round"/>
+            <g fill="#C9A227"><ellipse cx="90" cy="80" rx="6" ry="2.8" transform="rotate(-18 90 80)"/><ellipse cx="110" cy="86" rx="6" ry="2.8" transform="rotate(12 110 86)"/><ellipse cx="97" cy="99" rx="6" ry="2.8" transform="rotate(-6 97 99)"/><ellipse cx="114" cy="106" rx="6" ry="2.8" transform="rotate(20 114 106)"/><ellipse cx="88" cy="112" rx="6" ry="2.8" transform="rotate(-14 88 112)"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>أرز مصري فاخر</h3>
+          <p class="desc">حبة كاملة، مغسول ومضروب، متوفر جملة وقطاعي.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="rice">
+        <div class="media" style="background:linear-gradient(160deg,#F6F4EC,#EDE7D3)">
+          <span class="cat-tag">أرز</span>
+          <svg viewBox="0 0 200 150">
+            <g fill="none" stroke="#0E6B4A" stroke-width="4" stroke-linejoin="round"><path d="M70 56h60l-5 72a8 8 0 0 1-8 7H83a8 8 0 0 1-8-7z" fill="#fff"/><path d="M70 56c7-5 17-8 30-8s23 3 30 8"/></g><path d="M74 56h52" stroke="#C9A227" stroke-width="6" stroke-linecap="round"/><g fill="#C9A227"><ellipse cx="95" cy="86" rx="6" ry="2.4" transform="rotate(-12 95 86)"/><ellipse cx="112" cy="92" rx="6" ry="2.4" transform="rotate(10 112 92)"/><ellipse cx="100" cy="104" rx="6" ry="2.4" transform="rotate(-4 100 104)"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>أرز بسمتي</h3>
+          <p class="desc">حبة طويلة، مناسب للبخاري والكشري.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="sugar">
+        <div class="media" style="background:linear-gradient(160deg,#FBF7EF,#F0E6D6)">
+          <span class="cat-tag">سكر</span>
+          <svg viewBox="0 0 200 150">
+            <g stroke="#0E6B4A" stroke-width="4" stroke-linejoin="round">
+              <path d="M100 46l26 13-26 13-26-13z" fill="#fff"/>
+              <path d="M74 59l26 13v26L74 85z" fill="#E8F1EC"/>
+              <path d="M126 59l-26 13v26l26-13z" fill="#fff"/>
+            </g>
+            <path d="M100 58l12 6-12 6-12-6z" fill="#C9A227"/>
+            <g stroke="#0E6B4A" stroke-width="3.5" stroke-linejoin="round" opacity=".85">
+              <path d="M100 84l22 11-22 11-22-11z" fill="#FBF3DE"/>
+              <path d="M122 95l-22 11v14l22-11z" fill="#fff"/>
+              <path d="M78 95l22 11v14l-22-11z" fill="#E8F1EC"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>سكر أبيض</h3>
+          <p class="desc">سكر ناعم معبأ، متوفر بأكياس وأكياس جملة.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="oil">
+        <div class="media" style="background:linear-gradient(160deg,#F5F8F2,#E9EFE0)">
+          <span class="cat-tag">زيت</span>
+          <svg viewBox="0 0 200 150"><g stroke="#0E6B4A" stroke-width="4" stroke-linejoin="round" fill="#fff"><path d="M88 40h24v18l14 16v50a8 8 0 0 1-8 8H82a8 8 0 0 1-8-8V74l14-16z"/><rect x="88" y="30" width="24" height="12" rx="3" fill="#C9A227" stroke="#C9A227"/></g><rect x="80" y="92" width="40" height="26" rx="4" fill="#E8F1EC"/><path d="M88 100h24M88 108h16" stroke="#0E6B4A" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>زيت طعام</h3>
+          <p class="desc">زيت خليط، عبوة لتر، متوفر بالكرتونة للجملة.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="pasta">
+        <div class="media" style="background:linear-gradient(160deg,#FBF7EE,#F2E7CF)">
+          <span class="cat-tag">مكرونة</span>
+          <svg viewBox="0 0 200 150">
+            <g stroke="#0E6B4A" stroke-width="4" stroke-linecap="round" fill="none">
+              <path d="M78 40c-5 22-5 44 0 66"/><path d="M89 36c-5 24-5 48 0 72"/>
+              <path d="M100 36c-5 24-5 48 0 72"/><path d="M111 36c5 24 5 48 0 72"/>
+              <path d="M122 40c5 22 5 44 0 66"/>
+            </g>
+            <rect x="70" y="66" width="60" height="13" rx="4" fill="#C9A227"/>
+            <rect x="70" y="66" width="60" height="13" rx="4" fill="none" stroke="#0E6B4A" stroke-width="3.5"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>مكرونة إسباجتي</h3>
+          <p class="desc">كيس ٤٠٠ جم، أكتر من مقاس متوفر.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="pasta">
+        <div class="media" style="background:linear-gradient(160deg,#F8F5F0,#EFE7DA)">
+          <span class="cat-tag">مكرونة</span>
+          <svg viewBox="0 0 200 150">
+            <circle cx="100" cy="76" r="33" fill="#fff" stroke="#0E6B4A" stroke-width="5"/>
+            <circle cx="100" cy="76" r="19" fill="none" stroke="#0E6B4A" stroke-width="4"/>
+            <circle cx="100" cy="76" r="7" fill="#C9A227"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>مكرونة بنة</h3>
+          <p class="desc">شكل البنة، مناسبة للفرن والمعكرونة بالبشاميل.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="legumes">
+        <div class="media" style="background:linear-gradient(160deg,#F6F8EF,#EAEFDC)">
+          <span class="cat-tag">بقوليات</span>
+          <svg viewBox="0 0 200 150"><path d="M62 76h76c0 24-17 40-38 40S62 100 62 76z" fill="#fff" stroke="#0E6B4A" stroke-width="4"/><g fill="#C9A227"><circle cx="82" cy="66" r="6"/><circle cx="100" cy="58" r="7"/><circle cx="118" cy="66" r="6"/><circle cx="91" cy="76" r="5"/><circle cx="110" cy="76" r="5"/></g></svg>
+        </div>
+        <div class="card-body">
+          <h3>عدس أصفر</h3>
+          <p class="desc">منظّف ومفرز، مناسب للشوربة والكشري.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="legumes">
+        <div class="media" style="background:linear-gradient(160deg,#F8F6EF,#EDE6D5)">
+          <span class="cat-tag">بقوليات</span>
+          <svg viewBox="0 0 200 150"><path d="M60 74h80c0 26-18 42-40 42S60 100 60 74z" fill="#fff" stroke="#0E6B4A" stroke-width="4"/><g fill="#8A6A2A"><ellipse cx="84" cy="64" rx="8" ry="6" transform="rotate(-18 84 64)"/><ellipse cx="104" cy="58" rx="8" ry="6" transform="rotate(8 104 58)"/><ellipse cx="122" cy="66" rx="8" ry="6" transform="rotate(22 122 66)"/></g></svg>
+        </div>
+        <div class="card-body">
+          <h3>فول بلدي</h3>
+          <p class="desc">فول حبة كبيرة، معبأ كيلو وأكياس جملة.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="spice">
+        <div class="media" style="background:linear-gradient(160deg,#FBF6EF,#F0E3D2)">
+          <span class="cat-tag">عطارة</span>
+          <svg viewBox="0 0 200 150">
+            <rect x="76" y="56" width="48" height="62" rx="9" fill="#fff" stroke="#0E6B4A" stroke-width="4"/>
+            <rect x="80" y="42" width="40" height="16" rx="5" fill="#C9A227" stroke="#0E6B4A" stroke-width="4"/>
+            <g fill="#C9A227"><circle cx="92" cy="82" r="4"/><circle cx="108" cy="88" r="4"/><circle cx="96" cy="98" r="4"/><circle cx="112" cy="104" r="4"/></g>
+            <path d="M84 110h32" stroke="#0E6B4A" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>بهارات وكمون</h3>
+          <p class="desc">قسم العطارة كامل: بهارات، كمون، شاي أعشاب.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="feed">
+        <div class="media" style="background:linear-gradient(160deg,#F4F7F2,#E6EEE1)">
+          <span class="cat-tag">علايف</span>
+          <svg viewBox="0 0 200 150">
+            <path d="M70 58h60l-6 72a9 9 0 0 1-9 8H85a9 9 0 0 1-9-8z" fill="#fff" stroke="#0E6B4A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M70 58c7-6 17-9 30-9s23 3 30 9" fill="none" stroke="#0E6B4A" stroke-width="4"/>
+            <g stroke="#C9A227" stroke-width="3.5" stroke-linecap="round" fill="none">
+              <path d="M100 74v40"/><path d="M100 84c-7-2-11-7-11-12"/><path d="M100 84c7-2 11-7 11-12"/>
+              <path d="M100 98c-7-2-11-7-11-12"/><path d="M100 98c7-2 11-7 11-12"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>علف مواشي ودواجن</h3>
+          <p class="desc">قسم العلايف كامل، بأكياس وأوزان مختلفة.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="yamish">
+        <div class="media" style="background:linear-gradient(160deg,#FBF3EE,#F2E2D4)">
+          <span class="cat-tag">ياميش</span>
+          <svg viewBox="0 0 200 150">
+            <path d="M58 76h84c0 27-19 44-42 44S58 103 58 76z" fill="#fff" stroke="#0E6B4A" stroke-width="4"/>
+            <g><circle cx="84" cy="64" r="9" fill="#C9A227"/><circle cx="104" cy="58" r="8" fill="#A9762F"/><circle cx="122" cy="66" r="9" fill="#C9A227"/><circle cx="95" cy="72" r="6" fill="#8A6A2A"/><circle cx="113" cy="74" r="6" fill="#C9A227"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>ياميش رمضان</h3>
+          <p class="desc">تشكيلة ياميش كاملة، بالكيلو وبأوزان مختلفة.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="yamish">
+        <div class="media" style="background:linear-gradient(160deg,#F8F2EC,#EEE0D2)">
+          <span class="cat-tag">بلح</span>
+          <svg viewBox="0 0 200 150">
+            <g stroke="#0E6B4A" stroke-width="4" fill="#fff">
+              <ellipse cx="86" cy="88" rx="17" ry="25" transform="rotate(-14 86 88)"/>
+              <ellipse cx="114" cy="84" rx="17" ry="25" transform="rotate(12 114 84)"/>
+              <ellipse cx="100" cy="104" rx="17" ry="24"/>
+            </g>
+            <g stroke="#C9A227" stroke-width="4" stroke-linecap="round" fill="none">
+              <path d="M86 64c2-8 0-13-4-17"/><path d="M114 60c2-8 0-13-4-17"/><path d="M100 80c1-7 0-11-3-15"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>بلح ناشف ورطب</h3>
+          <p class="desc">ناشف ورطب، بالكيلو وبكراتين للجملة.</p>
+          <div class="card-foot">
+            <div class="ask">السعر عند الطلب<small>اسأل في واتساب</small></div>
+            <button class="mini-wa">اطلب</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="order" style="padding-top:10px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>تحب تطلب أو تسأل عن سعر جملة؟</h2>
+        <p>الطلب والاستفسار على واتساب المعرض — الرسالة بتتفتح جاهزة.</p>
+      </div>
+      <div class="cta-right">
+        <span class="btn btn-gold">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.85.84-.85 2.03 0 1.2.87 2.36.99 2.52.12.17 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+          اطلب على واتساب
+        </span>
+        <div class="wa-note">رقم المحل هيتربط هنا — لسه مش متضاف</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <div class="badge">ك</div>
+          <div class="brand-name" style="color:#fff">معرض الكريم</div>
+        </div>
+        <p>جملة وعطارة الكريم — مواد غذائية بالجملة والقطاعي، عطارة وعلافة وبقوليات وحبوب، وياميش وبلح، مع توصيل لجميع الطلبات.</p>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li>واتساب: <span class="ph">هيضاف هنا</span></li>
+          <li>مواعيد: <span class="ph">تتحدد</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>العنوان</h4>
+        <ul>
+          <li>شبرا الخيمة، شارع الروضة بجوار المدرسة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>نسخة تجريبية للمعاينة — الأسعار ورقم الواتساب لسه بيتجهّزوا.</span>
+      <span>معرض الكريم © ٢٠٢٦</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.card');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const cat = chip.dataset.cat;
+      cards.forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+  document.querySelectorAll('.mini-wa').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  }));
+</script>
+</body>
+</html>
